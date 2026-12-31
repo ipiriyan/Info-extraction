@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+
+# Datasets, weights and generated results
+/data/
+/Data/
+/Saved_Models/
+/checkpoints/
+/inference/
+*.pt
+*.pth
