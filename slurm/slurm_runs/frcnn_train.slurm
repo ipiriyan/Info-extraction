@@ -8,7 +8,6 @@
 #SBATCH --gres=gpu:4
 #SBATCH --time=2-12:00:00
 #SBATCH --mail-type=ALL
-#SBATCH --mail-user=ik3g20@soton.ac.uk
 #SBATCH --output=slurm/slurm_outs/cord_e100_train.out
 #SBATCH --error=slurm/slurm_outs/cord_e100_train_error.err
 
@@ -19,6 +18,6 @@ export PATH=/scratch/ik3g20/anaconda3/envs/ip_iridis/bin/:$PATH
 export LD_LIBRARY_PATH=/scratch/ik3g20/anaconda3/envs/ip_iridis/lib/:$LD_LIBRARY_PATH
 export PYTHON_PATH=/lyceum/ik3g20/Multi-modal-Information-extraction-on-product-images-from-auction-websites/V2_Code$PYTHON_PATH
 
-python predefined/frcnn_train.py cord_e100.yaml
+python scripts/frcnn_train.py cord_e100.yaml
 
 

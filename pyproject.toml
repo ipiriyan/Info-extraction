@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "info-extraction"
+version = "0.1.0"
+description = "Multi-modal information extraction on product images from auction websites"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "torch",
+    "torchvision",
+    "torchmetrics[detection]",
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "matplotlib",
+    "pillow",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+# Needed by info_extraction.utils.inferencer
+inference = ["mmocr"]
+notebooks = ["jupyter"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
