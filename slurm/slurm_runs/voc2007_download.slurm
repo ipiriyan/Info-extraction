@@ -4,7 +4,6 @@
 #SBATCH --nodes=1
 #SBATCH --gres=gpu:1
 #SBATCH --time=01:00:00
-#SBATCH --mail-user=ik3g20@soton.ac.uk
 #SBATCH --output=slurm/slurm_outs/voc2007/download.out
 #SBATCH --error=slurm/slurm_outs/voc2007/download_error.err
 

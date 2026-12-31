@@ -8,7 +8,6 @@
 #SBATCH --gres=gpu:4
 #SBATCH --time=2-12:00:00
 #SBATCH --mail-type=ALL
-#SBATCH --mail-user=ik3g20@soton.ac.uk
 #SBATCH --output=slurm/slurm_outs/cord_e50_train.out
 #SBATCH --error=slurm/slurm_outs/cord_e50_train_error.err
 

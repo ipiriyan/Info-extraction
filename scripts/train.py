@@ -53,8 +53,8 @@ def main(rank, settings, world_size, resume_path):
     if settings.get("OPT_TYPE") == "ADAM":
         optimizer = torch.optim.Adam(
             model.parameters(), 
-            lr=settings.get["L_RATE"], 
-            weight_decay=settings.get['WEIGHT_DECAY']
+            lr=settings.get('L_RATE'), 
+            weight_decay=settings.get('W_DECAY')
         )
     else:
         optimizer = torch.optim.SGD(
@@ -69,18 +69,21 @@ def main(rank, settings, world_size, resume_path):
         gamma=settings.get('GAMMA')
     )
     
+    #Resume before wrapping in DDP, as checkpoints hold the unwrapped model's parameters
+    if resume_path != "":
+        resume_dict = torch.load(resume_path, map_location="cpu")
+        resume_point = resume_dict["epoch"]
+        prev_min_loss = resume_dict["loss"]
+        model.load_state_dict(resume_dict['model_dict'])
+        optimizer.load_state_dict(resume_dict['optimizer_dict'])
+        #The optimizer restores the learning rate, the scheduler only needs its position
+        scheduler.last_epoch = resume_point
+    
     #Defining the Model in terms of DistributedDataParallel
     if settings.get("DDP"):
         model = DDP(
             model, device_ids=[rank], find_unused_parameters=True
         )
-    
-    if resume_path != "":
-        resume_dict = torch.load(resume_path)
-        resume_point = resume_dict["epoch"]
-        prev_min_loss = resume_dict["loss"]
-        model.load_state_dict(resume_dict['model_dict'])
-        optimizer.load_state_dict(resume_dict['optimizer_dict'])
     
     logger = TrainingLogger(settings, world_size)
     if rank == 0:

@@ -118,13 +118,15 @@ def main(device, worldsize, config_name, resume_path):
     
     if resume_path != "":
         try:
-            resume_dict = torch.load(resume_path)
+            resume_dict = torch.load(resume_path, map_location="cpu")
         except:
             raise ValueError("Expected pytorch save file")
         
         start_epoch = resume_dict['epoch']
         model.load_state_dict(resume_dict['model_dict'])
         optimizer.load_state_dict(resume_dict['optimizer_dict'])
+        #The optimizer restores the learning rate, the scheduler only needs its position
+        scheduler.last_epoch = start_epoch
     else:
         start_epoch = 0
     
